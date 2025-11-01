@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: budgetlum-ai-backend
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: OPENAI_API_KEY
+        sync: false  # Set manually in Render dashboard
+      - key: GROK_API_KEY
+        sync: false  # Set manually in Render dashboard
+      - key: ALLOWED_ORIGINS
+        value: https://budgetlum.onrender.com,http://localhost:8081
+
